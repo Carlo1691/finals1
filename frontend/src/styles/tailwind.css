@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    @apply min-h-screen bg-slate-100 text-slate-900 font-sans flex flex-col;
+  }
+}
+
+@layer components {
+  .navbar {
+    @apply w-full bg-campus-green text-white shadow;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1000 !important;
+  }
+
+  .navbar-brand {
+    @apply font-semibold inline-flex items-center gap-2 text-white no-underline;
+  }
+
+  .nav-link {
+    @apply text-white/90 hover:text-white inline-flex items-center gap-1 px-3 py-2 rounded transition-all duration-300;
+    @apply hover:bg-white/10 hover:shadow-lg hover:shadow-white/20 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-card border border-transparent mb-6;
+  }
+
+  .card-body {
+    @apply p-4 md:p-6;
+  }
+
+  .card-header {
+    @apply px-4 py-3 border-b border-slate-100 font-semibold text-slate-700;
+  }
+
+  .table {
+    @apply min-w-full text-sm text-slate-700;
+  }
+
+  .table thead {
+    @apply bg-slate-50 text-slate-500 uppercase text-xs;
+  }
+
+  .table th {
+    @apply px-4 py-3 font-semibold;
+  }
+
+  .table td {
+    @apply px-4 py-3 align-middle;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-transparent px-4 py-2 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .btn-primary {
+    @apply bg-campus-green hover:bg-campus-green-dark text-white focus-visible:outline-campus-green;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-campus-green/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-600 hover:bg-slate-700 text-white;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-slate-600/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-info {
+    @apply bg-sky-500 hover:bg-sky-600 text-white;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-sky-500/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-warning {
+    @apply bg-campus-gold text-slate-900;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-amber-500/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-outline-primary {
+    @apply border-campus-green text-campus-green hover:bg-campus-green hover:text-white;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-campus-green/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-outline-info {
+    @apply border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-sky-500/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-outline-warning {
+    @apply border-amber-500 text-amber-500 hover:bg-amber-500 hover:text-slate-900;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-amber-500/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-outline-success {
+    @apply border-emerald-500 text-emerald-500 hover:bg-emerald-500 hover:text-white;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-emerald-500/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-outline-danger {
+    @apply border-red-500 text-red-500 hover:bg-red-500 hover:text-white;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-red-500/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .btn-outline-secondary {
+    @apply border-slate-400 text-slate-500 hover:bg-slate-100;
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-slate-400/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .badge.bg-success {
+    @apply bg-status-available text-white;
+  }
+
+  .badge.bg-primary {
+    @apply bg-status-inuse text-white;
+  }
+
+  .badge.bg-warning {
+    @apply bg-status-maintenance text-slate-900;
+  }
+
+  .badge.bg-danger {
+    @apply bg-status-damaged text-white;
+  }
+
+  .badge.bg-secondary {
+    @apply bg-status-disposed text-white;
+  }
+
+  .badge.bg-dark {
+    @apply bg-status-lost text-white;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+
+  .form-control {
+    @apply w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-campus-green focus:ring-1 focus:ring-campus-green;
+    @apply transition-all duration-300;
+  }
+
+  .form-control[type='file'] {
+    @apply cursor-pointer hover:shadow-lg hover:shadow-campus-green/30 hover:border-campus-green;
+  }
+
+  .form-control[type='file']:hover {
+    @apply scale-[1.02];
+  }
+
+  .form-select {
+    @apply form-control appearance-none;
+  }
+
+  .dropdown-menu {
+    @apply bg-white rounded-lg shadow-card p-2;
+  }
+
+  .dropdown-item {
+    @apply w-full text-left px-3 py-2 rounded hover:bg-slate-100 text-sm;
+  }
+
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+
+  .toast-container {
+    @apply fixed top-5 right-5 z-[1055];
+  }
+
+  .gallery-card {
+    @apply card transition duration-300 ease-in-out hover:-translate-y-1 hover:shadow-card-lg overflow-hidden;
+  }
+
+  .gallery-image-container {
+    @apply relative overflow-hidden h-64;
+  }
+
+  .gallery-image {
+    @apply w-full h-full object-cover transition duration-300 ease-in-out;
+  }
+
+  .gallery-image-container:hover .gallery-image {
+    @apply scale-110 brightness-90;
+  }
+
+  .gallery-overlay {
+    @apply absolute inset-0 bg-campus-green/70 text-white flex flex-col items-center justify-center opacity-0 transition duration-300;
+  }
+
+  .gallery-image-container:hover .gallery-overlay {
+    @apply opacity-100;
+  }
+
+  /* QR Scanner Button Styles */
+  #qr-reader__dashboard_section button,
+  #qr-reader__dashboard_section_csr button,
+  .html5-qrcode-button,
+  button[class*="html5-qrcode"] {
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-[#006400]/50 hover:scale-105;
+    @apply active:scale-95;
+  }
+
+  #qr-reader__dashboard_section button:hover,
+  #qr-reader__dashboard_section_csr button:hover,
+  .html5-qrcode-button:hover,
+  button[class*="html5-qrcode"]:hover {
+    @apply shadow-lg;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
